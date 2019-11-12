@@ -48,7 +48,7 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
 ### Simple example for new Task
 - Create your `Task`
 
-Designed new Trainer as "Task"-based, which comes from Fairseq originally.
+I designed new Trainer as "Task"-based, which comes from Fairseq originally.
 Actually only the class name is inherited and I rejected Fairseq's idea in itself finally. 
 
 
@@ -137,7 +137,7 @@ bar_conf:
 % python -m espnet2.bin.train foo --config config.yaml
 ```
 
-### Data-IO: The flow of command-line args to mini-batch Iterator to DNN-Model
+### Data-IO: The flow of command-line args => mini-batch Iterator => DNN-Model
 
 ```bash
 % python -m  espnet2.bin.train foo \
