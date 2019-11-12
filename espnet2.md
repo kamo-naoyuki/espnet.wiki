@@ -77,7 +77,7 @@ class FooTask(BaseTask):
     def get_default_config(cls):
         config = BaseTask.get_default_config()
         ...
-        bar_class = cls.get_bar_class(args.foo)
+        bar_class = cls.get_bar_class(args.bar)
         bar_conf = get_default_values(bar_class)
         config['bar_conf'] = bar_conf
         return config
