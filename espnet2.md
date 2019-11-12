@@ -54,7 +54,9 @@ class FooTask(BaseTask):
     
     @classmethod
     def build_model(cls, args):
-        return SomethingLikeE2E(...)
+        bar_class = cls.get_bar_class(args.bar)
+        bar = bar_class(**args.bar_conf)
+        return YourClass(bar=bar)
 ```
 
 - Register your task to `espnet2/bin/train.py` as subparser.
