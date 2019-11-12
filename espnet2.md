@@ -1,5 +1,30 @@
 # ESPNet2 development plan
 
+
+## TODO
+
+- [ ] Trainer
+    - [x] Trainer design
+    - [ ] BatchSampler
+        - [x] constant batch-size
+        - [ ] seq mode
+        - [ ] batch_bin
+        - [ ] batch_frame
+    - [x] Reporter
+    - [x] Graph for stats using Matplotlib 
+    - [ ] Attention plot
+    - [ ] Noam scheduler
+    - [ ] Model averaging for Transformer 
+- [ ] Create ASR Task
+    - [x] (Multi-channel) Transformer
+    - [ ] (Multi channel) RNN
+    - [ ] (Multi channel) RNN-T
+    - [ ] (Multi channel) Multi encoder?
+    - [ ] ASR Recognition tool
+- [ ] Create LM Task
+- [ ] Create TTS Task
+- [ ] Test codes
+
 ## Why?
 
 - There are too many ugly codes disregarding readability, extensibility, mentenacability, testability and etc.
@@ -122,27 +147,3 @@ for batch in dataloader:
     # tensor: (Batch, Length, Dim, ...)
     loss, stats = model(**batch)
 ```
-
-## TODO
-
-- [ ] Trainer
-    - [x] Trainer design
-    - [ ] BatchSampler
-        - [x] constant batch-size
-        - [ ] seq mode
-        - [ ] batch_bin
-        - [ ] batch_frame
-    - [x] Reporter
-    - [x] Graph for stats using Matplotlib 
-    - [ ] Attention plot
-    - [ ] Noam scheduler
-    - [ ] Model averaging for Transformer 
-- [ ] Create ASR Task
-    - [x] (Multi-channel) Transformer
-    - [ ] (Multi channel) RNN
-    - [ ] (Multi channel) RNN-T
-    - [ ] (Multi channel) Multi encoder?
-    - [ ] ASR Recognition tool
-- [ ] Create LM Task
-- [ ] Create TTS Task
-- [ ] Test codes
