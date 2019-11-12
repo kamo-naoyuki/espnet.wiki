@@ -126,6 +126,8 @@ for batch in dataloader:
     - [ ] BatchSampler
     - [x] Plots using Matplotlib 
     - [ ] Attention plot
+    - [ ] Noam scheduler
+    - [ ] Model averaging for Transformer 
 - [ ] Create ASR Task
     - [x] (Multi-channel) Transformer
     - [ ] (Multi channel) RNN
