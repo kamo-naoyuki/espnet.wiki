@@ -75,18 +75,19 @@ def get_parser():
 ```bash
 # To show help message
 % python -m espnet2.bin.train foo --help
+
 # To print the configuration file in Yaml
 % python -m espnet2.bin.train foo --print_config
-...
 bar: TypeA
 bar_conf:
     a: 3
+
 # You can bind any command-line-arguments to the yaml
 % python -m espnet2.bin.train foo --print_config --bar TypeB
-...
 bar: TypeB
 bar_conf:
     b: 4
+
 # To give params to nested dicts
 % python -m espnet2.bin.train asr --foo_conf b=10
 bar: TypeB
