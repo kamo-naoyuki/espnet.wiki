@@ -91,7 +91,7 @@ class FooTask(BaseTask):
         return YourModel(bar=bar)
 ```
 
-**Only this task class is allowed to handle argparse.Parser.add_arguments() and `NameSpace` object, which named as args typically, ** for readability.
+**Only this task class is allowed to handle argparse.Parser.add_arguments() and NameSpace object, which named as args typically, ** for readability.
 
 - Register your task to `espnet2/bin/train.py` as subparser.
  
