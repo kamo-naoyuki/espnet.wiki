@@ -90,6 +90,8 @@ bar_conf:
 bar: TypeB
 bar_conf:
     b: 4
+
+# To use configuration file
 % python -m espnet2.bin.train foo --print_config > config.yaml
 % python -m espnet2.bin.train foo --config config.yaml
 
