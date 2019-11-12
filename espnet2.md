@@ -42,7 +42,7 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
 
 - I created [espnet2/] and [egs2/]. "2" represents our decision for this direction.
 
-## High lights
+## Highlights
 
 ### Designed new Trainer as "Task" based, which comes from Fairseq originally.
 
