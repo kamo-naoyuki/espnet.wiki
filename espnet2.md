@@ -45,13 +45,13 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
 
 ## Highlights
 
-### Designed new Trainer as "Task" based, which comes from Fairseq originally.
-
-Actually only the class name is inherited and I rejected Fairseq's idea in itself finally. 
 
 ### Simple example for new Task
-
 - Create your `Task`
+
+Designed new Trainer as "Task" based, which comes from Fairseq originally.
+Actually only the class name is inherited and I rejected Fairseq's idea in itself finally. 
+
 
 ```python
 class TypeA:
