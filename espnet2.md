@@ -66,7 +66,7 @@ class FooTask(BaseTask):
         return parser
 
     @classmethod
-    def get_bar_cls(cls, name: str):
+    def get_bar_class(cls, name: str):
         if name.lower() == 'typea':
             return TypeA
         elif name.lower() == 'typeb':
