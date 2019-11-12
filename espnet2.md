@@ -56,7 +56,7 @@ class FooTask(BaseTask):
     def build_model(cls, args):
         bar_class = cls.get_bar_class(args.bar)
         bar = bar_class(**args.bar_conf)
-        return YourClass(bar=bar)
+        return YourModel(bar=bar)
 ```
 
 - Register your task to `espnet2/bin/train.py` as subparser.
@@ -100,5 +100,18 @@ bar_conf:
 
 ### Data-IO
 
+```
+dataloader = DataLoader(dataset=Dataset(config=dict(input=dict(path="wav.scp", type="sound"),
+                                        output=dict(path="token", type="text_int")),  
+                        batch_sampler=BatchSampler(batch_size=20, ...))
+model = YourModel()
+for batch in dataloader:
+    loss, stats = model(**batch)
+```
 
 ## TODO
+
+[x] ASR Task
+[] Create LM Task
+[] TTS
+-
