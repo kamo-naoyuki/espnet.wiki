@@ -48,8 +48,9 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
 ### Designed new Trainer as "Task" based, which comes from Fairseq originally.
 
 Actually only the class name is inherited and I rejected Fairseq's idea in itself finally. 
-  - `Fairseq` looks slightly complicated to our requirements. I concluded there are no reason to dare to use fairseq because I could create more simple module for us.
-  - It may be more convenient if EPSNet has its own Trainer. For research activity, we often need to modify Trainer, or some high level layers. Maybe it's not easy to touch it if that is an external module, for some reason, e.g. spiritual reason.
+  - `Fairseq` looks too general to our requirements. 
+      - They orients , while we don't need to such feature.
+      - It's better that EPSNet has its own Trainer. For research activity, we often need to modify Trainer, or some high level layers. Maybe it's not easy to touch it if that is an external module, for some reason, e.g. spiritual reason.
 
 ### Simple example for new Task
 
