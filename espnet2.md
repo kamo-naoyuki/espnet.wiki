@@ -124,7 +124,7 @@ bar_conf:
     b: 4
 
 # To give params to nested dicts
-% python -m espnet2.bin.train foo --print_config --foo_conf a=10 --foo_conf b=4 --foo_conf c.d=4
+% python -m espnet2.bin.train foo --print_config --bar_conf a=10 --bar_conf b=4 --bar_conf c.d=4
 bar: TypeA
 bar_conf:
     a: 10
