@@ -128,6 +128,10 @@ for batch in dataloader:
 - [ ] Trainer
     - [x] Trainer design
     - [ ] BatchSampler
+        - [x] constant batch-size
+        - [ ] seq mode
+        - [ ] batch_bin
+        - [ ] batch_frame
     - [x] Reporter
     - [x] Graph for stats using Matplotlib 
     - [ ] Attention plot
