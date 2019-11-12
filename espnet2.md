@@ -10,3 +10,84 @@
 
 - I created [espnet2/] and [egs2/]. "2" represents our decision for this direction.
 
+## High lights
+
+### "Task" based Trainer respecting to fairseq.
+
+Actually I used only the class name and I rejected fairseq design. 
+  - `fairseq` looks a little bit complex to our requirements. I concluded there are no reason to dare to use fairseq.
+  - For research activity, we often need to modify Trainer, or some high level layers. Maybe it's not easy to touch it if that is an external module, for some reason, e.g. for spiritual reason.
+
+- Simple example:
+
+```python
+class TypeA:
+    def __init__(self, a: int=3): pass
+
+class TypeB:
+    def __init__(self, b: int=4): pass
+
+class FooTask(BaseTask):
+    @classmethod
+    def add_arguments(cls, parser):
+        parser.add_arguments('--bar', choices=['TypeA', 'TypeB'])
+        parser.add_arguments('--bar_conf', action=NetstedDictAction)
+        return parser
+
+    @classmethod
+    def get_bar_cls(cls, name):
+        if name.lower() == 'typea':
+            return TypeA
+        elif name.lower() == 'typeb':
+            return TypeB
+    
+    def get_default_config(cls):
+        config = BaseTask.get_default_config()
+        ...
+        bar_class = cls.get_bar_class(args.foo)
+        bar_conf = get_default_values(bar_class)
+        config['bar_conf'] = bar_conf
+        return config
+    
+    def build_model(cls):
+        config = dict()
+        return config
+
+```
+- `espnet2/bin/train.py`
+
+```
+def get_parser():
+    ...
+    parser.set_defaults(main=None)
+    subparsers = parser.add_subparsers(dest='task')
+    subparser = subparsers.add_parser('foo', ...)
+    ASRTask.add_arguments(subparser)
+    subparser.set_defaults(main=FooTask.main)
+    ...
+    return parser
+```
+
+- Command line interface
+
+```bash
+# To show help message
+% python -m espnet2.bin.train foo --help
+# To print the configuration file in Yaml
+% python -m espnet2.bin.train foo --print_config
+...
+bar: TypeA
+bar_conf:
+    a: 3
+# You can bind any command-line-arguments to the yaml
+% python -m espnet2.bin.train foo --print_config --bar TypeB
+...
+foo: TypeB
+foo_conf:
+    b: 4
+# To give params to nested dicts
+% python -m espnet2.bin.train asr --foo_conf b=10
+foo: TypeB
+foo_conf:
+    b: 10
+```
