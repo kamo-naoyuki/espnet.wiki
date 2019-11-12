@@ -123,15 +123,18 @@ bar: TypeB
 bar_conf:
     b: 4
 
-# To use configuration file
-% python -m espnet2.bin.train foo --print_config > config.yaml
-% python -m espnet2.bin.train foo --config config.yaml
-
 # To give params to nested dicts
-% python -m espnet2.bin.train asr --foo_conf a=10
+% python -m espnet2.bin.train foo --print_config --foo_conf a=10 --foo_conf b=4 --foo_conf c.d=4
 bar: TypeA
 bar_conf:
     a: 10
+    b: 4
+    c:
+        d: 4
+
+# To use configuration file
+% python -m espnet2.bin.train foo --print_config > config.yaml
+% python -m espnet2.bin.train foo --config config.yaml
 ```
 
 ### Data-IO
