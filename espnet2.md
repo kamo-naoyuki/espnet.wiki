@@ -154,7 +154,7 @@ dataloader = DataLoader(dataset=dataset,
                         batch_sampler=BatchSampler(batch_size=20, ...), ...)
 model = YourModel(...)
 for batch in dataloader:
-    # batch looks like {'input': tensor, 'input_mask': tensor, 'output': tensor, 'output_mask': tensor}
+    # batch looks like {'input': tensor, 'input_lengths': tensor, 'output': tensor, 'output_lengths': tensor}
     # tensor: (Batch, Length, Dim, ...)
     loss, stats = model(**batch)
 ```
