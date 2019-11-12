@@ -1,4 +1,4 @@
-# ESPNet2 development plan
+# ESPNet2 development plan: A path to new Trainer
 
 
 ## Branch
@@ -35,7 +35,7 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
 ## Why?
 
 - There are too many ugly codes disregarding readability, extensibility, mentenacability, testability and etc.
-- We need more flexible Mini-Batch-Iterator and DNN-Trainer for future development.
+- We need more flexible Mini-Batch-Iterator future development.
 - We also need to separate the main recipes from the dependencies on Kaldi-binary and Chainer for userbility.
 
 ## Main changing
