@@ -113,6 +113,7 @@ for batch in dataloader:
 
 - [ ] Trainer
     - [x] Trainer design
+    - [ ] BatchSampler
     - [x] Plots using Matplotlib 
     - [ ] Attention plot
 - [ ] Create ASR Task
@@ -120,7 +121,7 @@ for batch in dataloader:
     - [ ] (Multi channel) RNN
     - [ ] (Multi channel) RNN-T
     - [ ] (Multi channel) Multi encoder?
-- [ ] ASR Recognition tool
+    - [ ] ASR Recognition tool
 - [ ] Create LM Task
 - [ ] Create TTS Task
 - [ ] Test codes
