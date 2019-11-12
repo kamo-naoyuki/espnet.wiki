@@ -44,7 +44,7 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
 
 ## Highlights
 
-### Designed new Trainer as "Task" based, which comes from Fairseq originally.
+### Designed new Trainer as "Task" based, which comes from Fairseq's originally.
 
 Actually only the class name is inherited and I rejected Fairseq idea in itself. 
   - `Fairseq` looks slightly complicated to our requirements. I concluded there are no reason to dare to use fairseq because I could create more simple module for us.
