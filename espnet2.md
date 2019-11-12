@@ -36,7 +36,7 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
 ## Why?
 
 - There are too many ugly codes disregarding readability, extensibility, mentenacability, testability and etc.
-- We need more flexible Mini-Batch-Iterator future development.
+- We need more flexible Mini-Batch-Iterator for future development.
 - We also need to separate the main recipes from the dependencies on Kaldi-binary and Chainer for userbility.
 
 ## Main changing
