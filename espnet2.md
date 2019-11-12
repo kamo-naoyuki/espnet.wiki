@@ -128,7 +128,8 @@ for batch in dataloader:
 - [ ] Trainer
     - [x] Trainer design
     - [ ] BatchSampler
-    - [x] Plots using Matplotlib 
+    - [x] Reporter
+    - [x] Graph for stats using Matplotlib 
     - [ ] Attention plot
     - [ ] Noam scheduler
     - [ ] Model averaging for Transformer 
