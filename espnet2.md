@@ -12,7 +12,7 @@
 
 ## High lights
 
-### "Task" based Trainer, respecting to fairseq.
+### Designed as "Task" based, respecting to fairseq.
 
 Actually only the class name is inherited and I rejected fairseq idea. 
   - `fairseq` looks complex a little bit to our requirements. I concluded there are no reason to dare to use fairseq.
