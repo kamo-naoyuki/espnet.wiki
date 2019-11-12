@@ -1,10 +1,10 @@
 # ESPNet2 development plan
 
-## Why
+## Why?
 
-- There are too many ugly codes disregarding readability, extensibility, and mentenacability.
-- We need to separates dependencies on Kaldi-binary and Chainer.
+- There are too many ugly codes disregarding readability, extensibility, mentenacability, testability and etc.
 - We need more flexible Mini-Batch-Iterator and DNN-Trainer for future development.
+- We also need to separates dependencies on Kaldi-binary and Chainer for userbility.
 
 ## Main changes
 
