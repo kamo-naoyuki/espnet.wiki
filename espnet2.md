@@ -41,7 +41,7 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
 
 ## High lights
 
-### Designed as "Task" based, which comes from Fairseq originally.
+### Designed new Trainer as "Task" based, which comes from Fairseq originally.
 
 Actually only the class name is inherited and I rejected Fairseq idea in itself. 
   - `Fairseq` looks complex a little bit to our requirements. I concluded there are no reason to dare to use fairseq.
