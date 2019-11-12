@@ -84,12 +84,12 @@ bar_conf:
 # You can bind any command-line-arguments to the yaml
 % python -m espnet2.bin.train foo --print_config --bar TypeB
 ...
-foo: TypeB
-foo_conf:
+bar: TypeB
+bar_conf:
     b: 4
 # To give params to nested dicts
 % python -m espnet2.bin.train asr --foo_conf b=10
-foo: TypeB
-foo_conf:
+bar: TypeB
+bar_conf:
     b: 10
 ```
