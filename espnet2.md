@@ -20,7 +20,7 @@ Actually only the class name is inherited and I rejected fairseq idea.
 
 ### Simple example for new Task
 
-- Create Task
+- Create your `Task`
 
 ```python
 class TypeA:
