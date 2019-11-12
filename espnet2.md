@@ -18,7 +18,7 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
     - [x] Graph for stats using Matplotlib 
     - [ ] Attention plot
     - [ ] Noam scheduler
-    - [ ] Model averaging for Transformer 
+- [ ] Model averaging for Transformer 
 - [ ] Create ASR Task
     - [x] (Multi-channel) Transformer
     - [ ] (Multi channel) RNN
