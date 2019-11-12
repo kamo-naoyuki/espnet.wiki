@@ -16,7 +16,7 @@
 
 Actually I used only the class name and I rejected fairseq design. 
   - `fairseq` looks a little bit complex to our requirements. I concluded there are no reason to dare to use fairseq.
-  - For research activity, we often need to modify Trainer, or some high level layers. Maybe it's not easy to touch it if that is an external module, for some reason, e.g. for spiritual reason.
+  - For research activity, we often need to modify Trainer, or some high level layers. Maybe it's not easy to touch it if that is an external module, for some reason, e.g. spiritual reason.
 
 - Simple example:
 
