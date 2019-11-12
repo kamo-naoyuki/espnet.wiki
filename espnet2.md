@@ -89,8 +89,8 @@ bar_conf:
     b: 4
 
 # To give params to nested dicts
-% python -m espnet2.bin.train asr --foo_conf b=10
-bar: TypeB
+% python -m espnet2.bin.train asr --foo_conf a=10
+bar: TypeA
 bar_conf:
-    b: 10
+    a: 10
 ```
