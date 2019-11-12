@@ -111,10 +111,15 @@ for batch in dataloader:
 
 ## TODO
 
-- [x] Trainer design
+- [ ] Trainer
+    - [x] Trainer design
     - [x] Plots using Matplotlib 
     - [ ] Attention plot
-- [x] Create ASR Task
+- [ ] Create ASR Task
+    - [x] (Multi-channel) Transformer
+    - [ ] (Multi channel) RNN
+    - [ ] (Multi channel) RNN-T
+    - [ ] (Multi channel) Multi encoder?
 - [ ] ASR Recognition tool
 - [ ] Create LM Task
 - [ ] Create TTS Task
