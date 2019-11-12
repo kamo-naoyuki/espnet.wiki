@@ -8,5 +8,5 @@
 
 ## Main changes
 
-- I created [espnet2/] and [egs2/]. "2" represents out decision for this direction.
+- I created [espnet2/] and [egs2/]. "2" represents our decision for this direction.
 
