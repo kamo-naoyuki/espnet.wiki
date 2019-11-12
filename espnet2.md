@@ -147,7 +147,7 @@ bar_conf:
 ```python
 dataloader = DataLoader(dataset=Dataset(config=dict(input=dict(path="wav.scp", type="sound"),
                                         output=dict(path="token", type="text_int")),  
-                        batch_sampler=BatchSampler(batch_size=20, ...))
+                        batch_sampler=BatchSampler(batch_size=20, ...), ...)
 model = YourModel(...)
 for batch in dataloader:
     # batch looks like {'input': tensor, 'input_mask': tensor, 'output': tensor, 'output_mask': tensor}
