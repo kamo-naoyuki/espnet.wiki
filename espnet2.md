@@ -27,6 +27,7 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
     - [ ] ASR Recognition tool
 - [ ] Create LM Task
 - [ ] Create TTS Task
+    - [ ] Tacotron
 - [ ] Test codes
 - [ ] egs2/
     - [ ] Create new common codes for egs2/
