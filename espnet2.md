@@ -100,12 +100,22 @@ bar_conf:
 
 ### Data-IO
 
+```bash
+% python -m  espnet2.bin.train foo \
+    --train_data_conf input.path=wav.scp \
+    --train_data_conf input.type=sound \ 
+    --train_data_conf output.path=token \
+    --train_data_conf output.type=text_int
 ```
+
+```python
 dataloader = DataLoader(dataset=Dataset(config=dict(input=dict(path="wav.scp", type="sound"),
                                         output=dict(path="token", type="text_int")),  
                         batch_sampler=BatchSampler(batch_size=20, ...))
 model = YourModel()
 for batch in dataloader:
+    # batch looks like {'input': tensor, 'input_mask': tensor, 'output': tensor, 'output_mask': tensor}
+    # tensor: (Batch, Length, Dim, ...)
     loss, stats = model(**batch)
 ```
 
