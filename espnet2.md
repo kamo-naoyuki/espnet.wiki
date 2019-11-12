@@ -117,7 +117,7 @@ bar: TypeA
 bar_conf:
     a: 3
 
-# You can bind any command-line-arguments to the yaml
+# You can bind any command-line-arguments to the yaml. "--bar_conf" is changed according to "--bar" 
 % python -m espnet2.bin.train foo --print_config --bar TypeB
 bar: TypeB
 bar_conf:
