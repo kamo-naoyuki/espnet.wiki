@@ -90,6 +90,8 @@ bar_conf:
 bar: TypeB
 bar_conf:
     b: 4
+% python -m espnet2.bin.train foo --print_config > config.yaml
+% python -m espnet2.bin.train foo --config config.yaml
 
 # To give params to nested dicts
 % python -m espnet2.bin.train asr --foo_conf a=10
