@@ -37,7 +37,7 @@ class FooTask(BaseTask):
         return parser
 
     @classmethod
-    def get_bar_cls(cls, name):
+    def get_bar_cls(cls, name: str):
         if name.lower() == 'typea':
             return TypeA
         elif name.lower() == 'typeb':
@@ -53,10 +53,8 @@ class FooTask(BaseTask):
         return config
     
     @classmethod
-    def build_model(cls):
-        config = dict()
-        return config
-
+    def build_model(cls, args):
+        return SomethingLikeE2E(...)
 ```
 
 - Register your task to `espnet2/bin/train.py` as subparser.
