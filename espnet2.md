@@ -8,4 +8,5 @@
 
 ## Main changes
 
-- I created [espnet2](espnet2) and [egs](egs)
+- I created [espnet2/] and [egs2/]. "2" represents out decision for this direction.
+
