@@ -112,6 +112,6 @@ for batch in dataloader:
 ## TODO
 
 - [x] ASR Task
-- [] Create LM Task
-- [] TTS
--
+- [ ] Create LM Task
+- [ ] Create TTS Task
+- [ ] 
