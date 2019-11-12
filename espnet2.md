@@ -18,7 +18,9 @@ Actually only the class name is inherited and I rejected fairseq idea.
   - `fairseq` looks a little bit complex to our requirements. I concluded there are no reason to dare to use fairseq.
   - For research activity, we often need to modify Trainer, or some high level layers. Maybe it's not easy to touch it if that is an external module, for some reason, e.g. spiritual reason.
 
-- Simple example:
+### Simple example for new Task
+
+- Create Task
 
 ```python
 class TypeA:
@@ -56,8 +58,9 @@ class FooTask(BaseTask):
         return config
 
 ```
-- `espnet2/bin/train.py`
 
+- Register your task to `espnet2/bin/train.py` as subparser.
+ 
 ```
 def get_parser():
     ...
@@ -70,7 +73,7 @@ def get_parser():
     return parser
 ```
 
-- Command line interface
+- Now you can get such Command line interface.
 
 ```bash
 # To show help message
