@@ -40,7 +40,8 @@ class FooTask(BaseTask):
             return TypeA
         elif name.lower() == 'typeb':
             return TypeB
-    
+
+    @classmethod
     def get_default_config(cls):
         config = BaseTask.get_default_config()
         ...
@@ -49,6 +50,7 @@ class FooTask(BaseTask):
         config['bar_conf'] = bar_conf
         return config
     
+    @classmethod
     def build_model(cls):
         config = dict()
         return config
