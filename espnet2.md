@@ -16,7 +16,7 @@
 
 Actually only the class name is inherited and I rejected fairseq idea. 
   - `fairseq` looks complex a little bit to our requirements. I concluded there are no reason to dare to use fairseq.
-  - For research activity, we often need to modify Trainer, or some high level layers. Maybe it's not easy to touch it if that is an external module, for some reason, e.g. spiritual reason.
+  - It may be more convenient if ESNet has its own Trainer. For research activity, we often need to modify Trainer, or some high level layers. Maybe it's not easy to touch it if that is an external module, for some reason, e.g. spiritual reason.
 
 ### Simple example for new Task
 
