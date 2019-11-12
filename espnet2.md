@@ -4,7 +4,7 @@
 
 - There are too many ugly codes disregarding readability, extensibility, mentenacability, testability and etc.
 - We need more flexible Mini-Batch-Iterator and DNN-Trainer for future development.
-- We also need to separates dependencies on Kaldi-binary and Chainer for userbility.
+- We also need to separate the main recipes from the dependencies on Kaldi-binary and Chainer for userbility.
 
 ## Main changes
 
