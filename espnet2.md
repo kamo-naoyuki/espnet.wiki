@@ -16,6 +16,7 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
     - [x] Reporter
     - [x] Graph for stats using Matplotlib 
     - [ ] Attention plot
+    - [ ] Tensorboard
     - [ ] Noam scheduler
 - [ ] Model averaging for Transformer 
 - [ ] Create ASR Task
