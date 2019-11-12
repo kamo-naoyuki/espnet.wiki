@@ -1,4 +1,4 @@
-# ESPNet2 development plan: A path to new Trainer
+# ESPNet2 development plan: The path to new Trainer
 
 
 ## Branch
