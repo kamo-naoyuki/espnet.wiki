@@ -139,7 +139,7 @@ bar_conf:
 % python -m espnet2.bin.train foo --config config.yaml
 ```
 
-### Data-IO: The flow of command-line args -> mini-batch Iterator -> DNN-Model
+### Data-IO: The flow of command-line args to mini-batch Iterator to DNN-Model
 
 ```bash
 % python -m  espnet2.bin.train foo \
