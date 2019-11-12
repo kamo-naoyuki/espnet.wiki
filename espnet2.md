@@ -86,7 +86,7 @@ class FooTask(BaseTask):
 
 - Register your task to `espnet2/bin/train.py` as subparser.
  
-```
+```python
 def get_parser():
     ...
     parser.set_defaults(main=None)
