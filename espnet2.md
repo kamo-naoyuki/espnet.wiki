@@ -68,9 +68,9 @@ class TypeA:
 class TypeB:
     def __init__(self, b: int=4): pass
 
-class YourModel(torch.nn.Module):
-    def forward(x, input, input_lengths, output, output_lengths):
-         pass
+class YourE2E(torch.nn.Module):
+    def __init(self, bar, e2e_param_a = 3, e2e_param_b = 4.2): pass
+    def forward(x, input, input_lengths, output, output_lengths): pass
 
 class FooTask(BaseTask):
     @classmethod
@@ -92,15 +92,16 @@ class FooTask(BaseTask):
         config = BaseTask.get_default_config()
         ...
         bar_class = cls.get_bar_class(args.bar)
-        bar_conf = get_default_values(bar_class)
+        e2e_conf = get_default_values(YourE2E)
         config['bar_conf'] = bar_conf
+        config['e2e_conf'] = e2e_conf
         return config
     
     @classmethod
     def build_model(cls, args):
         bar_class = cls.get_bar_class(args.bar)
         bar = bar_class(**args.bar_conf)
-        return YourModel(bar=bar)
+        return YourE2E(bar=bar, **e2e_conf)
 ```
 
 **Only this task class is allowed to handle argparse.Parser.add_arguments() and NameSpace object** for readability.
