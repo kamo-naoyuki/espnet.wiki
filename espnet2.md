@@ -15,7 +15,8 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
         - [ ] batch_frame
     - [x] Dataset class, collate_func
     - [x] Reporter
-    - [x] Graph for stats using Matplotlib 
+        - [x] Design
+        - [x] Graph for stats using Matplotlib 
     - [ ] Attention plot
     - [ ] Tensorboard
     - [ ] Noam scheduler
