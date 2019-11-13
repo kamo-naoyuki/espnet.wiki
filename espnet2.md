@@ -92,6 +92,7 @@ class FooTask(BaseTask):
         config = BaseTask.get_default_config()
         ...
         bar_class = cls.get_bar_class(args.bar)
+        bar_conf = get_default_values(bar_class)
         e2e_conf = get_default_values(YourE2E)
         config['bar_conf'] = bar_conf
         config['e2e_conf'] = e2e_conf
@@ -114,7 +115,7 @@ def get_parser():
     parser.set_defaults(main=None)
     subparsers = parser.add_subparsers(dest='task')
     subparser = subparsers.add_parser('foo', ...)
-    ASRTask.add_arguments(subparser)
+    FooTask.add_arguments(subparser)
     subparser.set_defaults(main=FooTask.main)
     ...
     return parser
@@ -131,12 +132,18 @@ def get_parser():
 bar: TypeA
 bar_conf:
     a: 3
+e2e_conf:
+    e2e_param_a: 3
+    e2e_param_b: 4.2
 
 # You can bind any command-line-arguments to the yaml. "--bar_conf" is changed according to "--bar" 
 % python -m espnet2.bin.train foo --print_config --bar TypeB
 bar: TypeB
 bar_conf:
     b: 4
+e2e_conf:
+    e2e_param_a: 3
+    e2e_param_b: 4.2
 
 # To give params to nested dicts
 % python -m espnet2.bin.train foo --print_config --bar_conf a=10 --bar_conf b=4 --bar_conf c.d=4
@@ -146,6 +153,9 @@ bar_conf:
     b: 4
     c:
         d: 4
+e2e_conf:
+    e2e_param_a: 3
+    e2e_param_b: 4.2
 
 # To use configuration file
 % python -m espnet2.bin.train foo --print_config > config.yaml
