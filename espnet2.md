@@ -43,12 +43,11 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
 ## Main changing
 
 - I created [espnet2/] and [egs2/]. "2" represents our decision for this direction.
-- Providing cross-task interface to provide command line tool.
+- Providing a framework to provide training program which can be used for cross-tasks we have, ASR, TTS, LM, MT.
 
 ## Why?
 
-- We need common framework to provide Training tool which can be used for cross-tasks we have, ASR, TTS, LM, MT.
-    - There are too many ugly codes disregarding readability, extensibility, mentenacability, testability and etc and the main reason to cause this situation is many duplicated codes by cut-and-paste, so we need common one.
+- There are too many ugly codes disregarding readability, extensibility, mentenacability, testability and etc and the main reason to cause this situation is many duplicated codes by cut-and-paste, so we need a way to absorb the diference and to create common modules to minimize them.
 - We need more flexible Mini-Batch-Iterator for future development.
 - We also need to separate the main recipes from the dependencies on Kaldi-binary and Chainer for userbility.
 
