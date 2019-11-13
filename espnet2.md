@@ -83,6 +83,7 @@ class FooTask(BaseTask):
 
     @classmethod
     def get_default_config(cls):
+        # This method is used for --print_config
         config = BaseTask.get_default_config()
         ...
         bar_class = cls.get_bar_class(args.bar)
