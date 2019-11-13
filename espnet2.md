@@ -33,6 +33,11 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
     - [ ] Create new common codes for egs2/
     - [ ] Move all recipes
 
+## Discussion matter
+
+- Directory structure
+- Kadi-wav.scp?
+
 ## Why?
 
 - There are too many ugly codes disregarding readability, extensibility, mentenacability, testability and etc.
