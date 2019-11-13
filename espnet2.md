@@ -68,6 +68,10 @@ class TypeA:
 class TypeB:
     def __init__(self, b: int=4): pass
 
+class YourModel(torch.nn.Module):
+    def forward(x, input, input_lengths, output, output_lengths):
+         pass
+
 class FooTask(BaseTask):
     @classmethod
     def add_arguments(cls, parser):
