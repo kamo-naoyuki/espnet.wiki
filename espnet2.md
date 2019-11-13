@@ -20,6 +20,7 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
     - [ ] Attention plot
     - [ ] Tensorboard
     - [ ] Noam scheduler
+- [ ] Interface classes for E2E, etc.
 - [ ] Model averaging for Transformer 
 - [ ] Create ASR Task
     - [x] (Multi-channel) Transformer
