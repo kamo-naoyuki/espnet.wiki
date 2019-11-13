@@ -42,8 +42,8 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
 
 ## Main changing
 
-- I created [espnet2/] and [egs2/]. "2" represents our decision for this direction.
 - Providing a framework to provide training program which can be used for cross-tasks we have, ASR, TTS, LM, MT.
+- I created [espnet2/] and [egs2/]. "2" represents our decision for this direction.
 
 ## Why?
 
