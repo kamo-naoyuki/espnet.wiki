@@ -35,20 +35,21 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
     - [ ] Create new common codes for egs2/
     - [ ] Create WSJ or Voxforge recipe?
 
-## Discussion matter
+### Discussion matter
 
 - Directory structure
 - Kadi-wav.scp?
+
+## Main changing
+
+- I created [espnet2/] and [egs2/]. "2" represents our decision for this direction.
+- Providing cross-task interface to provide command line tool.
 
 ## Why?
 
 - There are too many ugly codes disregarding readability, extensibility, mentenacability, testability and etc.
 - We need more flexible Mini-Batch-Iterator for future development.
 - We also need to separate the main recipes from the dependencies on Kaldi-binary and Chainer for userbility.
-
-## Main changing
-
-- I created [espnet2/] and [egs2/]. "2" represents our decision for this direction.
 
 ## Highlights
 
