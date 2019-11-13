@@ -8,11 +8,12 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
 
 - [ ] Trainer
     - [x] Trainer design
-    - [ ] BatchSampler
+    - [ ] BatchSampler class
         - [x] constant batch-size
         - [ ] seq mode
         - [ ] batch_bin
         - [ ] batch_frame
+    - [x] Dataset class, collate_func
     - [x] Reporter
     - [x] Graph for stats using Matplotlib 
     - [ ] Attention plot
