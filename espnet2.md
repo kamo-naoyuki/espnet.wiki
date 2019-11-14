@@ -37,7 +37,7 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
 ## Main changing
 
 - Providing a framework to provide training program which can be used for all task we have, ASR, TTS, LM and MT.
-- I created [espnet2/] and [egs2/]. "2" represents our decision for this direction.
+- I created [espnet2](https://github.com/kamo-naoyuki/espnet/blob/espnet2/espnet2) and [egs2](https://github.com/kamo-naoyuki/espnet/blob/espnet2/egs2). "2" represents our decision for this direction.
 
 ## Why?
 
@@ -54,6 +54,7 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
 I designed new Trainer as "Task"-based, which comes from Fairseq originally.
 Actually only the class name is inherited and I rejected Fairseq's idea in itself finally. 
 
+See: https://github.com/kamo-naoyuki/espnet/tree/espnet2/espnet2/tasks
 
 ```python
 class TypeA:
@@ -101,7 +102,7 @@ class FooTask(BaseTask):
 
 **Only this task class is allowed to handle argparse.Parser.add_arguments() and NameSpace object** for readability.
 
-- Register your task to `espnet2/bin/train.py` as subparser.
+- Register your task to [train.py](https://github.com/kamo-naoyuki/espnet/blob/espnet2/espnet2/bin/train.py as subparser)
  
 ```python
 def get_parser():
