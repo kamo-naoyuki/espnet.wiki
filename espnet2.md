@@ -67,7 +67,7 @@ class TypeA:
 class TypeB:
     def __init__(self, b: int=4): pass
 
-class YourE2E(torch.nn.Module):
+class YourModel(torch.nn.Module):
     def __init(self, bar, e2e_param_a = 3, e2e_param_b = 4.2): pass
     def forward(x, input, input_lengths, output, output_lengths):
         ...
