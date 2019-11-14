@@ -102,7 +102,7 @@ class FooTask(BaseTask):
 
 **Only this task class is allowed to handle argparse.Parser.add_arguments() and NameSpace object** for readability.
 
-- Register your task to [train.py](https://github.com/kamo-naoyuki/espnet/blob/espnet2/espnet2/bin/train.py as subparser)
+- Register your task to [train.py](https://github.com/kamo-naoyuki/espnet/blob/espnet2/espnet2/bin/train.py) as subparser
  
 ```python
 def get_parser():
