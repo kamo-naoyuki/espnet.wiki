@@ -10,9 +10,7 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
     - [x] Trainer design
     - [ ] BatchSampler class
         - [x] constant batch-size
-        - [ ] seq mode
-        - [ ] batch_bin
-        - [ ] batch_frame
+        - [ ] seq mode, batch_bin, batch_frame
     - [x] Dataset class, collate_func
     - [x] Reporter
         - [x] Design
@@ -34,10 +32,6 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
     - [ ] Create new common codes for egs2/
     - [ ] Create WSJ or Voxforge recipe?
 
-### Discussion matter
-
-- Kadi-wav.scp?
-- Directory structure
 
 
 ## Main changing
