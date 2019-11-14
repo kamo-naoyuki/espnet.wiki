@@ -24,9 +24,7 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
 - [ ] Model averaging for Transformer 
 - [ ] Create ASR Task
     - [x] (Multi-channel) Transformer
-    - [ ] (Multi channel) RNN
-    - [ ] (Multi channel) RNN-T
-    - [ ] (Multi channel) Multi encoder?
+    - [ ] (Multi channel) RNN, RNN-T, Multi encoder?
     - [ ] ASR Recognition tool
 - [ ] Create LM Task
 - [ ] Create TTS Task
@@ -38,8 +36,9 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
 
 ### Discussion matter
 
-- Directory structure
 - Kadi-wav.scp?
+- Directory structure
+
 
 ## Main changing
 
