@@ -69,7 +69,9 @@ class TypeB:
 
 class YourE2E(torch.nn.Module):
     def __init(self, bar, e2e_param_a = 3, e2e_param_b = 4.2): pass
-    def forward(x, input, input_lengths, output, output_lengths): pass
+    def forward(x, input, input_lengths, output, output_lengths):
+        ...
+        return loss, stats, weight
 
 class FooTask(BaseTask):
     @classmethod
