@@ -50,7 +50,7 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
 
 - There are too many ugly codes disregarding readability, extensibility, mentenacability, testability and etc and the main reason to cause this situation is the duplicated codes by cut-and-paste. Thus we a common framework
 - We need more flexible Mini-Batch-Iterator for future development.
-- We also need to separate the main recipes from the dependencies on Kaldi-binary and Chainer for userbility.
+- It's better to separate the main recipes from the dependencies on Kaldi-binary and Chainer for userbility.
 
 ## Highlights
 
