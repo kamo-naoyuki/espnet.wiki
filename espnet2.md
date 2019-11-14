@@ -36,7 +36,7 @@ https://github.com/kamo-naoyuki/espnet/tree/espnet2
 
 ## Main changing
 
-- Providing a framework to provide training program which can be used for all task we have, ASR, TTS, LM and MT.
+- Providing a framework to provide training program which can be used for all task we have, ASR, TTS, LM, MT, and ST.
 - I created [espnet2](https://github.com/kamo-naoyuki/espnet/blob/espnet2/espnet2) and [egs2](https://github.com/kamo-naoyuki/espnet/blob/espnet2/egs2). "2" represents our decision for this direction.
 
 ## Why?
