@@ -6,24 +6,20 @@ Related: #533, #688, #736, #820,  #890, #942, #1012, #1188, #1230
 - Discarding Json format to resolve #533
 - And many refactoring  #820, #890, #942, #1012
 
-This is just a draft and all items are NOT fixed. Welcome any comments, especially about the interface.
+This is just a draft and all items are NOT fixed. Welcome any comments.
 
 
 ## Summary 
 - I put espnet2/ and egs2/ 
 
-## Hight light
-
-## Highlights
+## Highlight
 
 
 ### Simple example for new Task
 - Create your `Task`
 
-I designed new Trainer as "Task"-based, which comes from Fairseq originally.
-Actually only the class name is inherited and I rejected Fairseq's idea in itself finally. 
 
-See: https://github.com/kamo-naoyuki/espnet/tree/espnet2/espnet2/tasks
+See: [espnet2/tasks](espnet2/tasks)
 
 ```python
 class TypeA:
@@ -68,33 +64,14 @@ class FooTask(BaseTask):
     def build_model(cls, args):
         bar_class = cls.get_bar_class(args.bar)
         bar = bar_class(**args.bar_conf)
-        return YourE2E(bar=bar, **e2e_conf)
-```
-
-**Only this task class is allowed to handle argparse.Parser.add_arguments() and NameSpace object** for readability.
-
-- Register your task to [train.py](https://github.com/kamo-naoyuki/espnet/blob/espnet2/espnet2/bin/train.py) as subparser
- 
-```python
-def get_parser():
-    ...
-    parser.set_defaults(main=None)
-    subparsers = parser.add_subparsers(dest='task')
-    subparser = subparsers.add_parser('foo', ...)
-    FooTask.add_arguments(subparser)
-    subparser.set_defaults(main=FooTask.main)
-    ...
-    return parser
-```
+        return YourModel(bar=bar, **e2e_conf)
+``` 
 
 - Now you can get the following Command line interface:
 
 ```bash
-# To show help message
-% python -m espnet2.bin.train foo --help
-
 # To print the configuration file in Yaml
-% python -m espnet2.bin.train foo --print_config
+% python -m espnet2.bin.foo --print_config
 bar: TypeA
 bar_conf:
     a: 3
@@ -102,8 +79,9 @@ e2e_conf:
     e2e_param_a: 3
     e2e_param_b: 4.2
 
-# You can bind any command-line-arguments to the yaml. "--bar_conf" is changed according to "--bar" 
-% python -m espnet2.bin.train foo --print_config --bar TypeB
+# You can bind any command-line-arguments to the yaml. 
+# "--bar_conf" is changed according to "--bar" 
+% python -m espnet2.bin.foo --print_config --bar TypeB
 bar: TypeB
 bar_conf:
     b: 4
@@ -132,21 +110,19 @@ e2e_conf:
 
 ```bash
 % python -m  espnet2.bin.train foo \
-    --train_data_conf input.path=wav.scp \
-    --train_data_conf input.type=sound \ 
-    --train_data_conf output.path=token \
-    --train_data_conf output.type=text_int
+    --train_data_path_and_name_andtype=wav.scp,input,soudn \
+    --train_data_path_and_name_andtype=token_int,output,text_int
 ```
+
 
 ```python
 dataset = Dataset(config=dict(input=dict(path="wav.scp", type="sound"),
                               output=dict(path="token", type="text_int")))
 dataloader = DataLoader(dataset=dataset,  
                         batch_sampler=BatchSampler(batch_size=20, ...), ...)
-model = YourModel(...)
 for batch in dataloader:
-    # batch looks like {'input': tensor, 'input_lengths': tensor, 'output': tensor, 'output_lengths': tensor}
-    # tensor: (Batch, Length, Dim, ...)
+    # batch looks like {'input': tensor, 'input_lengths': tensor, 
+    #                   'output': tensor, 'output_lengths': tensor}
     loss, stats = model(**batch)
 ```
 
@@ -173,25 +149,4 @@ for batch in dataloader:
 - [ ] TTS task (not my todo)
 - [ ] MT task (not my todo)
 - [ ] ST task (not my todo)
-
-# ESPNet2 development plan
-
-
-## Branch
-
-https://github.com/kamo-naoyuki/espnet/tree/espnet2
-
-## Schedule
-
-
-## Main changing
-
-- Providing a framework to provide training program which can be used for all task we have, ASR, TTS, LM, MT, and ST.
-- I created [espnet2](https://github.com/kamo-naoyuki/espnet/blob/espnet2/espnet2) and [egs2](https://github.com/kamo-naoyuki/espnet/blob/espnet2/egs2). "2" represents our decision for this direction.
-
-## Why?
-
-- There are too many ugly codes disregarding readability, extensibility, mentenacability, testability and etc. and the main reason to cause this situation is the duplicated codes by cut-and-paste. Thus we need a common framework
-- We need more flexible Mini-Batch-Iterator for future development.
-- It's better to separate the main recipes from the dependencies on Kaldi-binary and Chainer for userbility.
-
+- [ ] Test codes
