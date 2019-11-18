@@ -135,6 +135,7 @@ loss, stats = model(**batch)
     - [x] Resume
     - [x] The system of reporter
     - [x] Matplotlib-based graph plotting
+    - [ ] Draw attention
     - [ ] Tensorboard support (not my todo)
     - [ ] BatchSampler
         - [x] Constant-mini-batch, "seq" mode 
