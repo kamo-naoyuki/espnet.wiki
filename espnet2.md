@@ -140,7 +140,7 @@ loss, stats = model(**batch)
         - [x] Constant-mini-batch, "seq" mode 
         - [ ] Batch-bin, Batch-frame sampler (not my todo)
     - [x] The system of scheduler, just using pytorch scheduler
-        - [x] Noam scheduler
+        - [ ] Noam scheduler
 - [ ] Averaging model files
 - [ ] ASR task
     - [x] Transformer
