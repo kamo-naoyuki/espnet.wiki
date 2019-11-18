@@ -1,41 +1,48 @@
+Related: #533, #688, #736, #820,  #890, #942, #1012, #1188, #1230
+
+- New framework to provide a trainer and command line interface #1188
+- Kaldi-free #736
+- Chainer-free #1230
+- Discarding Json format to resolve #533
+- And many refactoring  #820, #890, #942, #1012
+
+This is the 1st draft and all items are NOT fixed . Welcome any comments, especially about the interface.
+
+## Summary 
+- I put espnet2/ and egs2/ 
+
+
+## TODO
+- [ ] Trainer
+    - [x] Resume
+    - [x] Matplotlib-based graph plotting
+    - [ ] Tensorboard support (not my todo)
+    - [ ] BatchSampler
+        - [x] Constant-mini-batch, "seq" mode 
+        - [ ] Batch-bin, Batch-frame sampler (not my todo)
+    - [ ] Noam scheduler
+- [ ] Averaging model files
+- [ ] ASR task
+    - [x] Recog tool based on v2
+    - [x] Transformer
+    - [ ] RNN
+    - [ ] RNN-T
+    - [ ] Multi-encoder 
+- [ ] LM task
+    - [ ] Transformer (not my todo)
+    - [x] RNN 
+- [ ] TTS task (not my todo)
+- [ ] MT task (not my todo)
+- [ ] ST task (not my todo)
+
 # ESPNet2 development plan
+
 
 ## Branch
 
 https://github.com/kamo-naoyuki/espnet/tree/espnet2
 
 ## Schedule
-
-
-
-### Kamo's TODO
-
-- [ ] Trainer
-    - [x] Trainer design
-    - [ ] BatchSampler class
-        - [x] constant batch-size
-        - [ ] seq mode, batch_bin, batch_frame
-    - [x] Dataset class, collate_func
-    - [x] Reporter
-        - [x] Design
-        - [x] Graph for stats using Matplotlib 
-    - [ ] Attention plot
-    - [ ] Tensorboard
-    - [ ] Noam scheduler
-- [ ] Interface classes for E2E, etc.
-- [ ] Model averaging for Transformer 
-- [ ] Create ASR Task
-    - [x] (Multi-channel) Transformer
-    - [ ] (Multi channel) RNN, RNN-T, Multi encoder?
-    - [ ] ASR Recognition tool
-- [ ] Create LM Task
-- [ ] Create TTS Task
-    - [ ] Tacotron?
-- [ ] Test codes
-- [ ] egs2/
-    - [ ] Create new common codes for egs2/
-    - [ ] Create WSJ or Voxforge recipe?
-
 
 
 ## Main changing
