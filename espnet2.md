@@ -1,16 +1,18 @@
 - I implemented a class named as `Task` to provide a common framework for DNN training.
-You can consider it as a replacement of the current 
-`espnet/bin/*`, `espnet/asr/*/asr.py:train()`, and the Trainer part of chainer.
-- I put this new framework and the example in [espnet2](espnet2) and [egs2](egs)
-- This is just a draft and all items are NOT fixed. Welcome any comments.
+    - You can consider it as a replacement of the current 
+`espnet/bin/*`, `espnet/asr/*/asr.py:train()`, and the trainer part of chainer.
+    - The all tasks we have, ASR, LM, TTS, ST, and MT could be unified by this framework.
+- I put new framework and the example in [espnet2](espnet2) and [egs2](egs)
+    - This PR is just changing of the trainer part and `E2E` class, which defines `loss`, so I believe that the core part of network structure. e.g. transformer, tacotoron, etc. could be used as they are. 
+- This is the first draft and all items are NOT fixed. Welcome any comments.
 
 
-I need to take a short break because this PR is very hard. 
- I'll restart this work one or two weeks later.
+I need to take a short break because this PR is too hard. 
+ I'll restart this work one or two weeks later. Please put any comments by that day.
 
-## Feature
+## Features
 
-- New framework to provide a trainer and command line interface #1188
+- Trainer #1188
 - Kaldi-free #736
 - Chainer-free #1230
 - Discarding Json format to resolve #533
@@ -18,10 +20,13 @@ I need to take a short break because this PR is very hard.
 
 ## Highlight
 ### Simple example for new Task
-- Create your `Task`
 
 
-See: [espnet2/tasks](espnet2/tasks)
+See: 
+
+- [espnet2/tasks](espnet2/tasks)
+- [espnet2/asr/model.py](espnet2/asr/model.py)
+
 
 ```python
 class TypeA:
@@ -31,6 +36,7 @@ class TypeB:
     def __init__(self, b: int=4): pass
 
 class YourModel(torch.nn.Module):
+    # This is equivalent class to the current "E2E" class.
     def __init(self, bar, e2e_param_a = 3, e2e_param_b = 4.2): pass
     def forward(x, input, input_lengths, output, output_lengths):
         ...
@@ -41,6 +47,7 @@ class FooTask(BaseTask):
     def add_arguments(cls, parser):
         parser.add_arguments('--bar', choices=['TypeA', 'TypeB'])
         parser.add_arguments('--bar_conf', action=NetstedDictAction)
+        parser.add_arguments('--e2e_conf', action=NetstedDictAction)
         return parser
 
     @classmethod
