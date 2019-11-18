@@ -6,55 +6,13 @@ Related: #533, #688, #736, #820,  #890, #942, #1012, #1188, #1230
 - Discarding Json format to resolve #533
 - And many refactoring  #820, #890, #942, #1012
 
-This is the 1st draft and all items are NOT fixed . Welcome any comments, especially about the interface.
+This is just a draft and all items are NOT fixed. Welcome any comments, especially about the interface.
+
 
 ## Summary 
 - I put espnet2/ and egs2/ 
 
-
-## TODO
-- [ ] Trainer
-    - [x] Resume
-    - [x] Matplotlib-based graph plotting
-    - [ ] Tensorboard support (not my todo)
-    - [ ] BatchSampler
-        - [x] Constant-mini-batch, "seq" mode 
-        - [ ] Batch-bin, Batch-frame sampler (not my todo)
-    - [ ] Noam scheduler
-- [ ] Averaging model files
-- [ ] ASR task
-    - [x] Recog tool based on v2
-    - [x] Transformer
-    - [ ] RNN
-    - [ ] RNN-T
-    - [ ] Multi-encoder 
-- [ ] LM task
-    - [ ] Transformer (not my todo)
-    - [x] RNN 
-- [ ] TTS task (not my todo)
-- [ ] MT task (not my todo)
-- [ ] ST task (not my todo)
-
-# ESPNet2 development plan
-
-
-## Branch
-
-https://github.com/kamo-naoyuki/espnet/tree/espnet2
-
-## Schedule
-
-
-## Main changing
-
-- Providing a framework to provide training program which can be used for all task we have, ASR, TTS, LM, MT, and ST.
-- I created [espnet2](https://github.com/kamo-naoyuki/espnet/blob/espnet2/espnet2) and [egs2](https://github.com/kamo-naoyuki/espnet/blob/espnet2/egs2). "2" represents our decision for this direction.
-
-## Why?
-
-- There are too many ugly codes disregarding readability, extensibility, mentenacability, testability and etc. and the main reason to cause this situation is the duplicated codes by cut-and-paste. Thus we need a common framework
-- We need more flexible Mini-Batch-Iterator for future development.
-- It's better to separate the main recipes from the dependencies on Kaldi-binary and Chainer for userbility.
+## Hight light
 
 ## Highlights
 
@@ -191,3 +149,49 @@ for batch in dataloader:
     # tensor: (Batch, Length, Dim, ...)
     loss, stats = model(**batch)
 ```
+
+
+## TODO
+- [ ] Trainer
+    - [x] Resume
+    - [x] Matplotlib-based graph plotting
+    - [ ] Tensorboard support (not my todo)
+    - [ ] BatchSampler
+        - [x] Constant-mini-batch, "seq" mode 
+        - [ ] Batch-bin, Batch-frame sampler (not my todo)
+    - [ ] Noam scheduler
+- [ ] Averaging model files
+- [ ] ASR task
+    - [x] Recog tool based on v2
+    - [x] Transformer
+    - [ ] RNN
+    - [ ] RNN-T
+    - [ ] Multi-encoder 
+- [ ] LM task
+    - [ ] Transformer (not my todo)
+    - [x] RNN 
+- [ ] TTS task (not my todo)
+- [ ] MT task (not my todo)
+- [ ] ST task (not my todo)
+
+# ESPNet2 development plan
+
+
+## Branch
+
+https://github.com/kamo-naoyuki/espnet/tree/espnet2
+
+## Schedule
+
+
+## Main changing
+
+- Providing a framework to provide training program which can be used for all task we have, ASR, TTS, LM, MT, and ST.
+- I created [espnet2](https://github.com/kamo-naoyuki/espnet/blob/espnet2/espnet2) and [egs2](https://github.com/kamo-naoyuki/espnet/blob/espnet2/egs2). "2" represents our decision for this direction.
+
+## Why?
+
+- There are too many ugly codes disregarding readability, extensibility, mentenacability, testability and etc. and the main reason to cause this situation is the duplicated codes by cut-and-paste. Thus we need a common framework
+- We need more flexible Mini-Batch-Iterator for future development.
+- It's better to separate the main recipes from the dependencies on Kaldi-binary and Chainer for userbility.
+
