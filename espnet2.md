@@ -1,4 +1,14 @@
-Related: #533, #688, #736, #820,  #890, #942, #1012, #1188, #1230
+- I implemented a class named as `Task` to provide a common framework for DNN training.
+You can consider it as a replacement of the current 
+`espnet/bin/*`, `espnet/asr/*/asr.py:train()`, and the Trainer part of chainer.
+- I put this new framework and the example in [espnet2](espnet2) and [egs2](egs)
+- This is just a draft and all items are NOT fixed. Welcome any comments.
+
+
+I need to take a short break because this PR is very hard. 
+ I'll restart this work one or two weeks later.
+
+## Feature
 
 - New framework to provide a trainer and command line interface #1188
 - Kaldi-free #736
@@ -6,15 +16,7 @@ Related: #533, #688, #736, #820,  #890, #942, #1012, #1188, #1230
 - Discarding Json format to resolve #533
 - And many refactoring  #820, #890, #942, #1012
 
-This is just a draft and all items are NOT fixed. Welcome any comments.
-
-
-## Summary 
-- I put espnet2/ and egs2/ 
-
 ## Highlight
-
-
 ### Simple example for new Task
 - Create your `Task`
 
@@ -90,7 +92,7 @@ e2e_conf:
     e2e_param_b: 4.2
 
 # To give params to nested dicts
-% python -m espnet2.bin.train foo --print_config --bar_conf a=10 --bar_conf b=4 --bar_conf c.d=4
+% python -m espnet2.bin.foo --print_config --bar_conf a=10 --bar_conf b=4 --bar_conf c.d=4
 bar: TypeA
 bar_conf:
     a: 10
@@ -102,50 +104,48 @@ e2e_conf:
     e2e_param_b: 4.2
 
 # To use configuration file
-% python -m espnet2.bin.train foo --print_config > config.yaml
-% python -m espnet2.bin.train foo --config config.yaml
+% python -m espnet2.bin.foo --print_config > config.yaml
+% python -m espnet2.bin.foo --config config.yaml
 ```
 
 ### Data-IO: The flow of command-line args => mini-batch Iterator => DNN-Model
 
 ```bash
-% python -m  espnet2.bin.train foo \
-    --train_data_path_and_name_andtype=wav.scp,input,soudn \
-    --train_data_path_and_name_andtype=token_int,output,text_int
+% python -m  espnet2.bin.foo \
+    --train_data_path_and_name_and_type=wav.scp,input,sound \
+    --train_data_path_and_name_and_type=token_int,output,text_int
 ```
-
+The above command indicates the following mini-batch.
 
 ```python
-dataset = Dataset(config=dict(input=dict(path="wav.scp", type="sound"),
-                              output=dict(path="token", type="text_int")))
-dataloader = DataLoader(dataset=dataset,  
-                        batch_sampler=BatchSampler(batch_size=20, ...), ...)
-for batch in dataloader:
-    # batch looks like {'input': tensor, 'input_lengths': tensor, 
-    #                   'output': tensor, 'output_lengths': tensor}
-    loss, stats = model(**batch)
+# batch looks like {'input': tensor, 'input_lengths': tensor, 
+#                   'output': tensor, 'output_lengths': tensor}
+loss, stats = model(**batch)
 ```
-
 
 ## TODO
 - [ ] Trainer
     - [x] Resume
+    - [x] The system of reporter
     - [x] Matplotlib-based graph plotting
     - [ ] Tensorboard support (not my todo)
     - [ ] BatchSampler
         - [x] Constant-mini-batch, "seq" mode 
         - [ ] Batch-bin, Batch-frame sampler (not my todo)
-    - [ ] Noam scheduler
+    - [x] The system of scheduler, just using pytorch scheduler
+        - [x] Noam scheduler
 - [ ] Averaging model files
 - [ ] ASR task
-    - [x] Recog tool based on v2
     - [x] Transformer
+    - [x] Frontend part: STFT, Fbank, etc.
     - [ ] RNN
     - [ ] RNN-T
-    - [ ] Multi-encoder 
+    - [ ] Multi-encoder
+    - [x] Recognition tool based on v2 
 - [ ] LM task
     - [ ] Transformer (not my todo)
     - [x] RNN 
+    - [ ] A tool to calculate perplexity
 - [ ] TTS task (not my todo)
 - [ ] MT task (not my todo)
 - [ ] ST task (not my todo)
