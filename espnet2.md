@@ -165,6 +165,8 @@ I think this system could be used for almost all tasks,
 thus `Task` class doesn't have the interface to define own iterator, such as `FooTask:build_iterator()`.
 
 ```bash
+# --train_data_path_and_name_and_type can be repeated as you need and 
+# it indicates inputting multiple features for your model.
 % python -m  espnet2.bin.foo \
     --train_data_path_and_name_and_type=/some/path/wav.scp,input,sound \
     --train_data_path_and_name_and_type=/some/path/token_int,output,text_int
