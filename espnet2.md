@@ -169,7 +169,18 @@ for batch in data_loader:
     # so tensors named as `*_lengths` are automatically inserted to tell the original length.
     loss, stats, weight = model(**batch)
 ```
-See [espnet2/train/dataset.py]([espnet2/train/dataset.py])
+
+Note that you can freely add the loader class for your desired `type` to modify [espnet2/train/dataset.py](espnet2/train/dataset.py),
+so this system is enough extensible.
+Only the restriction is the file must have key-value structure e.g. 
+
+- kaldi-scp-like text
+```
+uttid_a /some/path/foo
+uttid_b /some/path/bar
+```
+- HDF5
+- NPZ
 
 
 ## TODO
