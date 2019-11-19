@@ -121,14 +121,17 @@ e2e_conf:
 
 ```bash
 % python -m  espnet2.bin.foo \
-    --train_data_path_and_name_and_type=wav.scp,input,sound \
-    --train_data_path_and_name_and_type=token_int,output,text_int
+    --train_data_path_and_name_and_type=/some/path/wav.scp,input,sound \
+    --train_data_path_and_name_and_type=/some/path/token_int,output,text_int
 ```
 The above command indicates the following mini-batch.
 
 ```python
-dataset = ESPNetDataset([('wav.scp','input','sound'), 
-                         ('token_int','output','text_int')])
+# The first element, /some/path/wav.scp, indicates the file path.
+# The second element, input, specifies the dict-key of mini-batch. Any names can be used.
+# The third element, sound, tells how to load the file.
+dataset = ESPNetDataset([('/some/path/wav.scp','input','sound'), 
+                         ('/some/path/token_int','output','text_int')])
 data_loader = DataLoader(dataset=dataset, ...)
 for batch in data_loader:
     # batch looks like {'input': tensor, 'input_lengths': tensor, 
