@@ -200,3 +200,4 @@ See [espnet2/train/dataset.py]([espnet2/train/dataset.py])
 - [ ] MT task (not my todo)
 - [ ] ST task (not my todo)
 - [ ] Test codes
+- [ ] Distributed training: Very easy.
