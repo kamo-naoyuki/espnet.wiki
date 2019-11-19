@@ -5,7 +5,7 @@
     - The name of `Task` comes from `FairseqTask`, but any dependencies on fairseq exist.
 - I put this new framework and the example in [espnet2](espnet2) and [egs2](egs)
     - I created [egs2/an4/asr1](egs2/an4/asr1) for asr-transformer task. The script may work, but the result is odd, so there are some bugs.
-- This PR is just changing of the trainer part and `E2E` class, which is responsible to define `loss`, so I believe that the core part of network structure. e.g. transformer, tacotoron, etc. could be used as they are with small modification to fit the new interface. 
+- This PR is just changing of the trainer part and `E2E` class, which is responsible for the definition of `loss`, so I believe that the core part of network structure. e.g. transformer, tacotoron, etc. could be used as they are with small modification to fit the new interface. 
 - This is the first draft and all items are NOT fixed. Welcome any comments.
 
 I'll take a short break and restart one or two weeks later. Please put any comments by that day.
@@ -79,6 +79,7 @@ class FooTask(BaseTask):
         bar = bar_class(**args.bar_conf)
         return YourModel(bar=bar, **e2e_conf)
 ``` 
+
 ```python
 # espnet2.bin.foo
 from espnet2.tasks.foo import FooTask
@@ -86,7 +87,13 @@ if __name__ == '__main__':
     FooTask.main()
 ```
 
-Now you can get the following Command line interface:
+Only each tasks have to do is `build_model()` and the other all parts,
+data-loading, training, evaluation, reporting, resuming, and etc. are inherited from `BaseTask`. 
+
+I carefully designed `Task` class as not to be too abstracted for our requirements.
+ESPNet has many tasks, but the differences are a few as the aspect of Trainer.
+
+### Command line interface
 
 ```bash
 # The common options for training are added by BaseTask
@@ -172,7 +179,7 @@ for batch in data_loader:
 
 Note that you can freely add the loader class for your desired `type` to modify [espnet2/train/dataset.py](espnet2/train/dataset.py),
 so this system is enough extensible.
-Only the restriction is the file must have key-value structure e.g. 
+Only the restriction is that the file must have key-value structure e.g. 
 
 - kaldi-scp-like text
 ```
