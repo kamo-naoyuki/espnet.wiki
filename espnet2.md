@@ -29,6 +29,7 @@ See:
 
 
 ```python
+# espnet2.tasks.foo
 class TypeA:
     def __init__(self, a: int=3): pass
 
@@ -77,10 +78,45 @@ class FooTask(BaseTask):
         bar = bar_class(**args.bar_conf)
         return YourModel(bar=bar, **e2e_conf)
 ``` 
+```python
+# espnet2.bin.foo
+from espnet2.tasks.foo import FooTask
+if __name__ == '__main__':
+    FooTask.main()
+```
 
-- Now you can get the following Command line interface:
+Now you can get the following Command line interface:
 
 ```bash
+# The common options for training are added by BaseTask
+% python -m espnet2.bin.foo --optimizer adam --batch-size 256 ...
+```
+
+The most important feature is that you don't need explicitly 
+to set options using `argparse.add_arguments()` 
+for changeable class, `TypeA` and `TypeB`, because they are nested in `--bar_conf`.
+
+
+```
+# To give params to nested dicts
+% python -m espnet2.bin.foo \
+   --bar_conf a=10 \
+   --bar_conf b=4 --bar_conf c.d=4
+bar: TypeA
+bar_conf:
+    a: 10
+    b: 4
+    c:
+        d: 4
+e2e_conf:
+    e2e_param_a: 3
+    e2e_param_b: 4.2
+```
+
+You might worry how you can get to know what options exist because they can't be shown by `--help`.
+No problem. I also implemented `--print_config` option.
+
+```
 # To print the configuration file in Yaml
 % python -m espnet2.bin.foo --print_config
 bar: TypeA
@@ -100,23 +136,11 @@ e2e_conf:
     e2e_param_a: 3
     e2e_param_b: 4.2
 
-# To give params to nested dicts
-% python -m espnet2.bin.foo --print_config --bar_conf a=10 \
-   --bar_conf b=4 --bar_conf c.d=4
-bar: TypeA
-bar_conf:
-    a: 10
-    b: 4
-    c:
-        d: 4
-e2e_conf:
-    e2e_param_a: 3
-    e2e_param_b: 4.2
-
 # To use configuration file
 % python -m espnet2.bin.foo --print_config > config.yaml
 % python -m espnet2.bin.foo --config config.yaml
 ```
+
 
 ### Data-IO: The flow of command-line args => mini-batch Iterator => DNN-Model
 `BaseTask` also provides a common system of data-loading for each tasks.
