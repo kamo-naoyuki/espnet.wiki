@@ -116,8 +116,9 @@ e2e_conf:
 ```
 
 ### Data-IO: The flow of command-line args => mini-batch Iterator => DNN-Model
-
-
+`BaseTask` also provides a common system of data-loading for each tasks.
+I think this system could be used for almost all tasks,
+thus `Task` class doesn't have the interface to define own iterator, such as `FooTask.create_iterator()`.
 
 ```bash
 % python -m  espnet2.bin.foo \
