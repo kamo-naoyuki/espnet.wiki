@@ -24,6 +24,7 @@ I'll take a short break and restart one or two weeks later. Please put any comme
 
 See: 
 
+- [espnet2/bin](espnet2/bin)
 - [espnet2/tasks](espnet2/tasks)
 - [espnet2/asr/model.py](espnet2/asr/model.py)
 
