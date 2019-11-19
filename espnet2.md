@@ -116,7 +116,7 @@ You might worry how you can get to know what options exist because the nested op
 For this problem, I also implemented `--print_config` option.
 
 ```
-# The default arguments of "TypeA" is automatically gathered ant printed here.
+# The default arguments of "TypeA" is automatically gathered ant printed there.
 % python -m espnet2.bin.foo --print_config
 bar: TypeA
 bar_conf:
