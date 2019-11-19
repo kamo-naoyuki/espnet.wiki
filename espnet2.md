@@ -11,9 +11,9 @@ I'll take a short break and restart one or two weeks later. Please put any comme
 
 ## Related issues and PR
 
-- Trainer #1188
-- Kaldi-free #736
-- Chainer-free #1230
+- Trainer: #1188
+- Kaldi-free: Not using any kaldi-binary-tools in data preparation part #736
+- Chainer-free: Independent from Chainer's trainer #1230
 - Discarding Json format to resolve #533
 - And many refactoring  #820, #890, #942, #1012
 
