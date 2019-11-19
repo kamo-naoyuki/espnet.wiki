@@ -36,10 +36,11 @@ class TypeB:
     def __init__(self, b: int=4): pass
 
 class YourModel(torch.nn.Module):
-    # This is equivalent class to the current "E2E" class.
+    # This is almost equivalent class to the current "E2E" class.
     def __init(self, bar, e2e_param_a = 3, e2e_param_b = 4.2): pass
     def forward(x, input, input_lengths, output, output_lengths):
         ...
+        # Model is responsible to return loss, and the other stats.
         return loss, stats, weight
 
 class FooTask(BaseTask):
