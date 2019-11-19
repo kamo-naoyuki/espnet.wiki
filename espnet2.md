@@ -99,7 +99,8 @@ e2e_conf:
     e2e_param_b: 4.2
 
 # To give params to nested dicts
-% python -m espnet2.bin.foo --print_config --bar_conf a=10 --bar_conf b=4 --bar_conf c.d=4
+% python -m espnet2.bin.foo --print_config --bar_conf a=10 \
+   --bar_conf b=4 --bar_conf c.d=4
 bar: TypeA
 bar_conf:
     a: 10
@@ -137,6 +138,8 @@ data_loader = DataLoader(dataset=dataset, ...)
 for batch in data_loader:
     # batch looks like {'input': tensor, 'input_lengths': tensor, 
     #                   'output': tensor, 'output_lengths': tensor}
+    # Note that the sequence data are padded and concatenated to a Tensor,
+    # so tensors named as `*_lengths` are automatically inserted to tell the original length.
     loss, stats, weight = model(**batch)
 ```
 See [espnet2/train/dataset.py]([espnet2/train/dataset.py])
