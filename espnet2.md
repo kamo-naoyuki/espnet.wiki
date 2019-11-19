@@ -1,4 +1,4 @@
-- I implemented a class named as `Task` to provide a common framework for DNN training.
+- I implemented a class named as `Task` to provide a common framework for our DNN training.
     - You can consider it as a replacement of the current 
 `espnet/bin/*`, `espnet/asr/*/asr.py:train()`, and the trainer part of chainer.
     - The all tasks we have, ASR, LM, TTS, ST, and MT, could be unified by this framework.
