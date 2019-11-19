@@ -118,7 +118,6 @@ e2e_conf:
 
 ### Data-IO: The flow of command-line args => mini-batch Iterator => DNN-Model
 
-Talking about comparing to fairseq, I think this is the main difference from it.
 
 
 ```bash
