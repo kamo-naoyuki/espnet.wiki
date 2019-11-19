@@ -188,7 +188,7 @@ for batch in data_loader:
 
 Note that you can freely add the loader class for your desired `type` to modify [espnet2/train/dataset.py](espnet2/train/dataset.py),
 so this system is enough extensible.
-Only the restriction is that the file must have key-value structure e.g. 
+Only the restriction is that the file-format must have key-value structure e.g. 
 
 - kaldi-scp-like text
 ```
