@@ -110,19 +110,10 @@ for changeable class, `TypeA` and `TypeB`, because they are nested in `--bar_con
 % python -m espnet2.bin.foo \
    --bar_conf a=10 \
    --bar_conf b=4 --bar_conf c.d=4
-bar: TypeA
-bar_conf:
-    a: 10
-    b: 4
-    c:
-        d: 4
-e2e_conf:
-    e2e_param_a: 3
-    e2e_param_b: 4.2
 ```
 
 You might worry how you can get to know what options exist because they can't be shown by `--help`.
-No problem. I also implemented `--print_config` option.
+For this problme, I also implemented `--print_config` option.
 
 ```
 # To print the configuration file in Yaml
@@ -134,8 +125,8 @@ e2e_conf:
     e2e_param_a: 3
     e2e_param_b: 4.2
 
-# You can bind any command-line-arguments to the yaml. 
-# "--bar_conf" is changed according to "--bar" 
+# You can also bind command-line-arguments to the yaml
+# and "--bar_conf" is changed according to "--bar" 
 % python -m espnet2.bin.foo --print_config --bar TypeB
 bar: TypeB
 bar_conf:
