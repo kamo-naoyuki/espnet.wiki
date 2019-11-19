@@ -155,9 +155,9 @@ See [espnet2/train/dataset.py]([espnet2/train/dataset.py])
     - [ ] Draw attention
     - [ ] Tensorboard support (not my todo)
     - [ ] BatchSampler
-        - [x] Constant-mini-batch, "seq" mode 
-        - [ ] Batch-bin, Batch-frame sampler (not my todo)
-    - [x] The system of scheduler, just using pytorch scheduler
+        - [x] Constant-mini-batch and "seq" mode 
+        - [ ] Batch-bin and Batch-frame sampler (not my todo)
+    - [x] The system of scheduler: just using pytorch scheduler
         - [ ] Noam scheduler
 - [ ] Averaging model files
 - [ ] ASR task
