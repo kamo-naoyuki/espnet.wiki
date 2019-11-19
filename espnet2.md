@@ -4,7 +4,7 @@
     - The all tasks we have, ASR, LM, TTS, ST, and MT, could be unified by this framework.
     - The name of `Task` comes from `FairseqTask`, but any dependencies on fairseq exist.
 - I put this new framework and the example in [espnet2](espnet2) and [egs2](egs)
-    - I created [egs2/an4/asr1](egs2/an4/asr1) for asr-transformer task. The recipe may work, but the result is odd, so they are still some bugs.
+    - I created [egs2/an4/asr1](egs2/an4/asr1) for asr-transformer task. The recipe may work already, but the result is odd, so they are still some bugs.
 - This PR is just changing of the trainer part and `E2E` class, which is responsible for the definition of `loss`, so I believe that the core part of network structure. e.g. transformer, tacotoron, etc. could be used as they are with small modification to fit the new interface. 
 - This is the first draft and all items are NOT fixed. Welcome any comments.
 
