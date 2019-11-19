@@ -112,7 +112,7 @@ for changeable class, `TypeA` and `TypeB`, because they are nested in `--bar_con
    --bar_conf b=4 --bar_conf c.d=4
 ```
 
-You might worry how you can get to know what options exist because they can't be shown by `--help`.
+You might worry how you can get to know what options exist because the nested options can't be shown by `--help`.
 For this problme, I also implemented `--print_config` option.
 
 ```
