@@ -127,9 +127,13 @@ e2e_conf:
 The above command indicates the following mini-batch.
 
 ```python
-# batch looks like {'input': tensor, 'input_lengths': tensor, 
-#                   'output': tensor, 'output_lengths': tensor}
-loss, stats = model(**batch)
+dataset = ESPNetDataset([('wav.scp','input','sound'), 
+                         ('token_int','output','text_int')])
+data_loader = DataLoader(dataset=dataset, ...)
+for batch in data_loader:
+    # batch looks like {'input': tensor, 'input_lengths': tensor, 
+    #                   'output': tensor, 'output_lengths': tensor}
+    loss, stats, weight = model(**batch)
 ```
 
 ## TODO
