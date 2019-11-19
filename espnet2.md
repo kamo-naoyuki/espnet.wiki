@@ -92,6 +92,7 @@ data-loading, training, evaluation, reporting, resuming, and etc. are inherited 
 
 I carefully designed `Task` class as not to be too abstracted for our requirements.
 ESPNet has many tasks, but the differences are a few as the aspect of Trainer.
+I also created this class as possible as simple and easy. I believe you can easily understand this new framework.
 
 ### Command line interface
 
