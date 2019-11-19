@@ -116,7 +116,7 @@ You might worry how you can get to know what options exist because the nested op
 For this problme, I also implemented `--print_config` option.
 
 ```
-# To print the configuration file in Yaml
+# The default arguments of "TypeA" is automatically gathered ant printed here.
 % python -m espnet2.bin.foo --print_config
 bar: TypeA
 bar_conf:
@@ -139,6 +139,7 @@ e2e_conf:
 % python -m espnet2.bin.foo --print_config > config.yaml
 % python -m espnet2.bin.foo --config config.yaml
 ```
+
 
 
 ### Data-IO: The flow of command-line args => mini-batch Iterator => DNN-Model
