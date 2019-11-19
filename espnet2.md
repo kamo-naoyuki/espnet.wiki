@@ -87,7 +87,7 @@ if __name__ == '__main__':
     FooTask.main()
 ```
 
-Only each tasks have to do is `build_model()` and the other all parts,
+Only each tasks have to do is `Task:build_model()` and the other all parts,
 data-loading, training, evaluation, reporting, resuming, and etc. are inherited from `BaseTask`. 
 
 I carefully designed `Task` class as not to be too abstracted for our requirements.
@@ -145,7 +145,7 @@ e2e_conf:
 ### Data-IO: The flow of command-line args => mini-batch Iterator => DNN-Model
 `BaseTask` also provides a common system of data-loading for each tasks.
 I think this system could be used for almost all tasks,
-thus `Task` class doesn't have the interface to define own iterator, such as `FooTask.create_iterator()`.
+thus `Task` class doesn't have the interface to define own iterator, such as `FooTask:build_iterator()`.
 
 ```bash
 % python -m  espnet2.bin.foo \
