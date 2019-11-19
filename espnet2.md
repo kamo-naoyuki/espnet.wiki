@@ -4,7 +4,6 @@
     - The all tasks we have, ASR, LM, TTS, ST, and MT could be unified by this framework.
     - The name of `Task` comes from `FairseqTask`, but any dependencies on fairseq exist.
 - I put new framework and the example in [espnet2](espnet2) and [egs2](egs)
-    - I think we 
 - This PR is just changing of the trainer part and `E2E` class, which is responsible to define `loss`, so I believe that the core part of network structure. e.g. transformer, tacotoron, etc. could be used as they are with small modification to fit new interface. 
 - This is the first draft and all items are NOT fixed. Welcome any comments.
 
