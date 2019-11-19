@@ -108,12 +108,12 @@ for changeable class, `TypeA` and `TypeB`, because they are nested in `--bar_con
 ```
 # To give params to nested dicts
 % python -m espnet2.bin.foo \
-   --bar_conf a=10 \
-   --bar_conf b=4 --bar_conf c.d=4
+   --bar_conf a=10
+   --optim_conf lr=0.1
 ```
 
 You might worry how you can get to know what options exist because the nested options can't be shown by `--help`.
-For this problme, I also implemented `--print_config` option.
+For this problem, I also implemented `--print_config` option.
 
 ```
 # The default arguments of "TypeA" is automatically gathered ant printed here.
@@ -124,16 +124,33 @@ bar_conf:
 e2e_conf:
     e2e_param_a: 3
     e2e_param_b: 4.2
+optim: adam
+optim_conf:
+    lr: 0.001
+    betas:
+    - 0.9
+    - 0.999
+    eps: 1.0e-08
+    weight_decay: 0
+    amsgrad: false
+...
 
 # You can also bind command-line-arguments to the yaml
 # and "--bar_conf" is changed according to "--bar" 
-% python -m espnet2.bin.foo --print_config --bar TypeB
+% python -m espnet2.bin.foo --print_config --bar TypeB --optim adadelta
 bar: TypeB
 bar_conf:
     b: 4
 e2e_conf:
     e2e_param_a: 3
     e2e_param_b: 4.2
+optim: adadelta
+optim_conf:
+    lr: 1.0
+    rho: 0.9
+    eps: 1.0e-06
+    weight_decay: 0
+...
 
 # To use configuration file
 % python -m espnet2.bin.foo --print_config > config.yaml
