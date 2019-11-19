@@ -64,8 +64,8 @@ class FooTask(BaseTask):
         config = BaseTask.get_default_config()
         ...
         bar_class = cls.get_bar_class(args.bar)
-        bar_conf = get_default_values(bar_class)
-        e2e_conf = get_default_values(YourE2E)
+        bar_conf = get_default_kwargs(bar_class)
+        e2e_conf = get_default_kwargs(YourE2E)
         config['bar_conf'] = bar_conf
         config['e2e_conf'] = e2e_conf
         return config
