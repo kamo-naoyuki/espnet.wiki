@@ -135,6 +135,8 @@ for batch in data_loader:
     #                   'output': tensor, 'output_lengths': tensor}
     loss, stats, weight = model(**batch)
 ```
+See [espnet2/train/dataset.py]([espnet2/train/dataset.py])
+
 
 ## TODO
 - [ ] Trainer
