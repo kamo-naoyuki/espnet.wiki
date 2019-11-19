@@ -4,12 +4,13 @@
     - The all tasks we have, ASR, LM, TTS, ST, and MT could be unified by this framework.
     - The name of `Task` comes from `FairseqTask`, but any dependencies on fairseq exist.
 - I put new framework and the example in [espnet2](espnet2) and [egs2](egs)
+    - I think we 
 - This PR is just changing of the trainer part and `E2E` class, which is responsible to define `loss`, so I believe that the core part of network structure. e.g. transformer, tacotoron, etc. could be used as they are with small modification to fit new interface. 
 - This is the first draft and all items are NOT fixed. Welcome any comments.
 
 I'll take a short break and restart one or two weeks later. Please put any comments by that day.
 
-## Features
+## Related issues and PR
 
 - Trainer #1188
 - Kaldi-free #736
@@ -42,6 +43,7 @@ class YourModel(torch.nn.Module):
         return loss, stats, weight
 
 class FooTask(BaseTask):
+    # Task class is not allowed to have any instance-method. 
     @classmethod
     def add_arguments(cls, parser):
         parser.add_arguments('--bar', choices=['TypeA', 'TypeB'])
@@ -115,6 +117,9 @@ e2e_conf:
 ```
 
 ### Data-IO: The flow of command-line args => mini-batch Iterator => DNN-Model
+
+Talking about comparing to fairseq, I think this is the main difference from it.
+
 
 ```bash
 % python -m  espnet2.bin.foo \
